@@ -15,7 +15,7 @@
   <p>
     <a href="https://www.npmjs.com/package/@dsh-agent-rsi/replay"><img src="https://img.shields.io/npm/v/%40dsh-agent-rsi%2Freplay?label=replay&logo=npm&color=4D6BFE" alt="replay npm version"></a>
     <a href="https://www.npmjs.com/package/@dsh-agent-rsi/eval"><img src="https://img.shields.io/npm/v/%40dsh-agent-rsi%2Feval?label=eval&logo=npm&color=06B6D4" alt="eval npm version"></a>
-    <a href="https://github.com/dsh-agent-rsi/reader"><img src="https://img.shields.io/github/last-commit/dsh-agent-rsi/reader?label=reader&logo=github&color=10B981" alt="reader last commit"></a>
+    <a href="https://www.npmjs.com/package/@dsh-agent-rsi/reader"><img src="https://img.shields.io/npm/v/%40dsh-agent-rsi%2Freader?label=reader&logo=npm&color=10B981" alt="reader npm version"></a>
     <a href="https://dsh-agent-rsi.github.io/"><img src="https://img.shields.io/badge/docs-auto--synced-4D6BFE" alt="auto-synced docs"></a>
   </p>
 </div>
@@ -42,19 +42,19 @@ Iterate ◄── Review (Reader) ◄── Aggregate ◄── Evaluate (Eval)
 
 | Repository | Role | Install / Entry | Protocol |
 | --- | --- | --- | --- |
-| [`replay`](https://github.com/dsh-agent-rsi/replay) | Git checkpoints, history replay, isolated forks, controlled A/B & A/A runs (`dsh-replay`) | `npm install -g @dsh-agent-rsi/replay@0.1.5` | [v1](https://github.com/dsh-agent-rsi/replay/blob/main/PROTOCOL.md) |
-| [`eval`](https://github.com/dsh-agent-rsi/eval) | Declarative YAML/JSON specs, hard gates, blind pairwise judging, `aggregate` stats (`dsh-eval`) | `npm install -g @dsh-agent-rsi/eval@0.1.0` | [v1](https://github.com/dsh-agent-rsi/eval/blob/main/PROTOCOL.md) |
-| [`reader`](https://github.com/dsh-agent-rsi/reader) | Read-only HTML/Markdown viewer & DSH Web/Desktop plugin (`dsh-reader`) | `npm install -g --allow-git=all git+https://github.com/dsh-agent-rsi/reader.git#18bce68bb5bb39a4cd02de5af4e09704ee02ac95` *(npm pending)* | [README](https://github.com/dsh-agent-rsi/reader/blob/main/README.md) |
+| [`replay`](https://github.com/dsh-agent-rsi/replay) | Git checkpoints, history replay, isolated forks, controlled A/B & A/A runs (`dsh-replay`) | `npm install -g @dsh-agent-rsi/replay` | [v1](https://github.com/dsh-agent-rsi/replay/blob/main/PROTOCOL.md) |
+| [`eval`](https://github.com/dsh-agent-rsi/eval) | Declarative YAML/JSON specs, hard gates, blind pairwise judging, `aggregate` stats (`dsh-eval`) | `npm install -g @dsh-agent-rsi/eval` | [v1](https://github.com/dsh-agent-rsi/eval/blob/main/PROTOCOL.md) |
+| [`reader`](https://github.com/dsh-agent-rsi/reader) | Read-only HTML/Markdown viewer & DSH Web/Desktop plugin (`dsh-reader`) | `npm install -g @dsh-agent-rsi/reader` | [README](https://github.com/dsh-agent-rsi/reader/blob/main/README.md) |
 | [`dsh-agent-rsi.github.io`](https://github.com/dsh-agent-rsi/dsh-agent-rsi.github.io) | Official site, bilingual VitePress wiki, offline demo, auto-sync pipeline, `llms.txt` & `SKILL.md` | [dsh-agent-rsi.github.io](https://dsh-agent-rsi.github.io/) | [Releases](https://dsh-agent-rsi.github.io/reference/releases.html) |
 
-> **Node.js >= 22** is required for all packages. See [Installation](https://dsh-agent-rsi.github.io/getting-started/installation.html) for the latest auto-synced versions (on npm 12+, pass `--allow-git=all` when installing Git-pinned dependencies).
+> **Node.js >= 22** is required for all packages. See [Installation](https://dsh-agent-rsi.github.io/getting-started/installation.html) for the latest auto-synced versions.
 
 ## Quick Start (Offline, Zero Model Cost)
 
 ```bash
 git clone https://github.com/dsh-agent-rsi/dsh-agent-rsi.github.io.git
 cd dsh-agent-rsi.github.io/examples/offline-rsi-demo
-npm install --allow-git=all
+npm install
 npm run demo
 ```
 
