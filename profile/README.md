@@ -37,7 +37,7 @@ Built around CLI-first, JSON v1 composable tools, explicit disk artifacts, and i
 - **Eval** — Objective experimental feedback & independent verification: deterministic gates (`metric`, `diff`, `command` with `clean_env`/`bwrap` sandboxing), blind `pairwise` judges, `project` isolation, paired `regression_gate`, multi-batch coalescing (`merge_task_batches`), 4-bucket honest cost accounting (`cost.mjs` / `judgeResources`), unconditional `binary.error > 0` checks, and multi-repeat statistics (Wilson 95% CI, MAD/SD/SE noise gates, exact one-sided McNemar).
 - **Reader** — Shared human and AI review layer: zero-runtime-dependency, XSS-isolated single-file HTML/Markdown reports, DAG graphs, integrity badges, and conditional `Regression` columns. (Machine-readable raw data comes directly from `replay`, `eval`, and `orchestrator`.)
 - **Orchestrator** — Programmable orchestration, candidate management & evolutionary execution infrastructure: built-in strategies (`pareto`, `explore_ucb`, `best`, `latest_admitted`, L0/L1/L2/L3 screening) are **optional defaults and baselines**, alongside the `v0.4.0` dual-view append-only v2 ledger (`vault/` vs `public/`), atomic Mode B API (`init`, `register`, `eval-step`, `query`, `diff-candidates`, `serve`, `agent-exec`, `export`), persistent/inherit Git research workspaces, 4-role Linux `bwrap` sandboxing (`--require-isolation`), peak-aware budget caps, observed runtime model consistency checks, and host-only Fresh-Seed `holdout` (`verify --holdout`).
-- **Demo** — Minimal runnable entry demo ([`dsh-agent-rsi/demo`](https://github.com/dsh-agent-rsi/demo)) on local MiniShop SQLite (`offline`, `quick`, `minimal`, `autonomous`). Its presets, simulated model, and 12-task split are for teaching and low-cost verification — not the framework's capability ceiling.
+- **Demo** — Minimal runnable entry demo ([`dsh-agent-rsi/demo`](https://github.com/dsh-agent-rsi/demo)) supporting **MiniShop SQLite** (4 zero-cost offline gate scenarios: `improved` / `overfit` / `maintained` / `regression`, plus Checkpoint Replay `quick` / `minimal` / `autonomous`) and optional **Terminal-Bench `v4.1.0`** (`fresh_episode` via Harbor Docker: `tbench:smoke` 2/1/1, `tbench:quick` 6/3/3, `tbench:autonomous`, plus sanitized real-cloud `p0-smoke-30s` reference archive). Its presets, simulated model, and starter splits are for teaching and verification — not the framework's capability ceiling.
 
 ## Repositories & Install Sources
 
@@ -47,25 +47,25 @@ Built around CLI-first, JSON v1 composable tools, explicit disk artifacts, and i
 | [`eval`](https://github.com/dsh-agent-rsi/eval) | Independent verification, regression/integrity guards, cost ledger, `bwrap` sandboxing & `aggregate` stats (`dsh-eval`) | `npm install -g @dsh-agent-rsi/eval` | [v1](https://github.com/dsh-agent-rsi/eval/blob/main/PROTOCOL.md) |
 | [`reader`](https://github.com/dsh-agent-rsi/reader) | Shared read-only HTML/Markdown review layer & DSH Web/Desktop plugin (`dsh-reader`) | `npm install -g @dsh-agent-rsi/reader` | [README](https://github.com/dsh-agent-rsi/reader/blob/main/README.md) |
 | [`orchestrator`](https://github.com/dsh-agent-rsi/orchestrator) | Programmable orchestration, dual-view v2 ledger, atomic Mode B API, snapshots & 4-role sandbox (`dsh-orchestrator`) | `npm install -g @dsh-agent-rsi/orchestrator` | [v1](https://github.com/dsh-agent-rsi/orchestrator/blob/main/PROTOCOL.md) |
-| [`demo`](https://github.com/dsh-agent-rsi/demo) | Minimal runnable MiniShop SQLite entry demo (`offline` / `quick` / `minimal` / `autonomous`) | `git clone https://github.com/dsh-agent-rsi/demo.git` | [AGENTS.md](https://github.com/dsh-agent-rsi/demo/blob/main/AGENTS.md) |
-| [`dsh-agent-rsi.github.io`](https://github.com/dsh-agent-rsi/dsh-agent-rsi.github.io) | Official site, bilingual VitePress wiki, static offline demo, auto-sync pipeline, `llms.txt` & `SKILL.md` | [dsh-agent-rsi.github.io](https://dsh-agent-rsi.github.io/) | [Releases](https://dsh-agent-rsi.github.io/reference/releases.html) |
+| [`demo`](https://github.com/dsh-agent-rsi/demo) | Dual-dataset entry demo: MiniShop SQLite (4 offline gate scenarios + L1/L2) & Terminal-Bench `v4.1.0` (`fresh_episode` Harbor Docker: `tbench:smoke`, `tbench:quick`, `tbench:autonomous`) | `git clone https://github.com/dsh-agent-rsi/demo.git` | [AGENTS.md](https://github.com/dsh-agent-rsi/demo/blob/main/AGENTS.md) |
+| [`dsh-agent-rsi.github.io`](https://github.com/dsh-agent-rsi/dsh-agent-rsi.github.io) | Official site, bilingual VitePress wiki, static offline demo, hosted real-cloud `p0-smoke-30s` reports, auto-sync pipeline, `llms.txt` & `SKILL.md` | [dsh-agent-rsi.github.io](https://dsh-agent-rsi.github.io/) | [Releases](https://dsh-agent-rsi.github.io/reference/releases.html) |
 
 > **Node.js >= 22** is required for all packages. See [Installation](https://dsh-agent-rsi.github.io/getting-started/installation.html) for the latest auto-synced versions.
 
 ## Quick Start (Offline, Zero Model Cost)
 
-Run the minimal full-loop framework (`replay → eval → reader → orchestrator`) on local MiniShop SQLite:
+Run the minimal full-loop framework (`replay → eval → reader → orchestrator`) on local MiniShop SQLite (all 4 gate scenarios):
 
 ```bash
 git clone https://github.com/dsh-agent-rsi/demo.git
 cd demo
 npm ci
 npm run doctor
-npm run offline
+npm run offline                          # improved (or --scenario overfit|maintained|regression)
 npm run report
 ```
 
-*(Lightweight `eval` + `reader`-only fallback: run `examples/offline-rsi-demo` in [`dsh-agent-rsi.github.io`](https://github.com/dsh-agent-rsi/dsh-agent-rsi.github.io/tree/main/examples/offline-rsi-demo), or browse hosted reports: [Replay Compare](https://dsh-agent-rsi.github.io/demos/replay-compare.html) · [Eval Compare](https://dsh-agent-rsi.github.io/demos/eval-compare.html) · [Eval Aggregate](https://dsh-agent-rsi.github.io/demos/eval-aggregate.html).)*
+*(Synthetic `eval` + `reader` reports: [Replay Compare](https://dsh-agent-rsi.github.io/demos/replay-compare.html) · [Eval Compare](https://dsh-agent-rsi.github.io/demos/eval-compare.html) · [Eval Aggregate](https://dsh-agent-rsi.github.io/demos/eval-aggregate.html). Real-cloud Terminal-Bench `v4.1.0` `p0-smoke-30s` reference (`fresh_episode`, `maintained`, \$0.2361 peak): [Summary HTML](https://dsh-agent-rsi.github.io/demos/tbench-smoke-p0-30s/reports/demo-summary.html) · [Aggregate HTML](https://dsh-agent-rsi.github.io/demos/tbench-smoke-p0-30s/archive/candidates/candidate-a-repro-first/reports/aggregate.html) · [Sanitized Archive](https://github.com/dsh-agent-rsi/demo/tree/main/examples/tbench-smoke-p0-30s).)*
 
 ## For Frontier AI Agents
 
@@ -89,6 +89,6 @@ Machine-readable indexes:
 - **[`eval`](https://github.com/dsh-agent-rsi/eval)**：客观实验反馈与独立验证引擎，提供确定性硬门禁、`command` `clean_env`/`bwrap` 隔离、多批次归并（`merge_task_batches`）、四桶成本账本（`cost.mjs`）、配对退化率门禁（`regression_gate`）、完整性护栏（`binary.error > 0` 无条件拦截）与 Wilson / MAD / 精确单侧 McNemar 统计。
 - **[`reader`](https://github.com/dsh-agent-rsi/reader)**：人类与 AI 共享的只读报告审查层，零运行时依赖渲染 XSS 隔离单文件 HTML/Markdown（机器可读数据由 `replay` / `eval` / `orchestrator` 直接提供）。
 - **[`orchestrator`](https://github.com/dsh-agent-rsi/orchestrator)**：可编程实验编排与进化执行基础设施；除内置可选默认基线策略外，`v0.4.0` 提供双视图追加式 v2 账本（`vault/` vs `public/`）、Mode B 原子接口（`init`/`register`/`eval-step`/`query`/`diff-candidates`/`serve`/`agent-exec`/`export`）、持久化 Git 工作区、四角色 `bwrap` 隔离（`--require-isolation`）、峰值预留预算与实际模型一致性守卫。
-- **[`demo`](https://github.com/dsh-agent-rsi/demo)**：基于 MiniShop SQLite 的最小可运行入门示例（`offline` / `quick` / `minimal` / `autonomous`；预置策略与模拟模型仅用于教学与低成本验证，不代表框架上限）。
+- **[`demo`](https://github.com/dsh-agent-rsi/demo)**：双数据集入门示例——**MiniShop SQLite**（4 场景离线门禁校验 `improved`/`overfit`/`maintained`/`regression` + Checkpoint Replay L1/L2）与可选 **Terminal-Bench `v4.1.0`**（Harbor Docker `fresh_episode`：`tbench:smoke` 2/1/1、`tbench:quick` 6/3/3、`tbench:autonomous` 及真实云端 `p0-smoke-30s` 脱敏参考归档；预置策略与模拟模型仅用于教学与验证，不代表框架上限）。
 
 快速入口：[中文官网首页](https://dsh-agent-rsi.github.io/zh-CN/) · [设计理念](https://dsh-agent-rsi.github.io/zh-CN/introduction/design-philosophy.html) · [自主研究智能体指南](https://dsh-agent-rsi.github.io/zh-CN/agent-integration/autonomous-researcher-guide.html) · [正交研究方向](https://dsh-agent-rsi.github.io/zh-CN/research/orthogonal-research-directions.html) · [第一次实验教程](https://dsh-agent-rsi.github.io/zh-CN/getting-started/first-rsi-experiment.html) · [版本动态](https://dsh-agent-rsi.github.io/zh-CN/reference/releases.html)
